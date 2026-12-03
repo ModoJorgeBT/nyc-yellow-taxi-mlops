@@ -245,3 +245,25 @@ secretos, entornos, cachés y el PDF nuevo no solicitado para publicación.
 **Champion v4 conservado; v5 rechazado.** G6 tiene cierre técnico; revisión
 cruzada humana y defensa oral continúan NO VERIFICADAS. Los apartados previos
 «sin commit/push» describen el checkpoint anterior a esta quinta entrega.
+
+## Sexta entrega — Panel MLOps, chat y guía para NotebookLM
+
+Actualización solicitada el 2026-12-03. Mensaje de commit:
+`Add local MLOps dashboard, model chat and NotebookLM guide`.
+
+Incorpora el panel HTML/CSS/JavaScript y su servidor local de lectura,
+con métricas por período, drift, comparación y consulta del servicio en 8080.
+El chat consulta un modelo de Foundry mediante endpoint, API key y nombre del
+despliegue desde `.env`, sin exponer la clave al navegador. La plantilla pública
+conserva campos vacíos. Se probó una consulta real mínima con respuesta `OK`.
+
+Incluye documentación del panel, guía integral para NotebookLM, acceso desde
+README, configuración de VS Code para usar el archivo de entorno y los tres
+PDF académicos pendientes: informe final, segundo informe y presentación final.
+La guía distingue SDD, evidencia de pruebas y el límite para afirmar TDD estricto.
+
+Verificación previa: 13 pruebas focalizadas aprobadas, Ruff sin errores,
+formato de 148 archivos y sintaxis JavaScript verificados. No se repitió la suite
+científica completa ni el entrenamiento; el total histórico de 681 pruebas
+conserva su alcance original. La clave privada no aparece en los archivos
+preparados para esta entrega; `.env`, datasets, modelos y SQLite quedan excluidos.

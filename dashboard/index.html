@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taxi Observatory · MLOps</title>
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="mark">T</span><span>TAXI<span class="brand-sub">OBSERVATORY</span></span></a>
+    <div class="workspace">NYC YELLOW TAXI <span>MLOps / local</span></div>
+    <nav aria-label="Principal"><a href="#overview">◫ &nbsp; Vista general</a><a href="#performance">▥ &nbsp; Desempeño</a><a href="#drift">◎ &nbsp; Calidad y drift</a><a href="#registry">▤ &nbsp; Modelos</a><a href="#assistant">✧ &nbsp; Asistente</a></nav>
+    <div class="side-note"><span class="eyebrow">MODO DE OPERACIÓN</span><strong>Lectura de evidencia</strong><p>Las decisiones de promoción conservan la aprobación humana.</p><span class="tag">REPLAY HISTÓRICO</span></div>
+  </aside>
+  <main id="overview">
+    <header><div class="breadcrumb">Plataforma / <strong>Observabilidad</strong></div><span id="service-badge" class="tag">API · consultando</span></header>
+    <section class="intro"><div><div class="eyebrow">CONTROL DEL CICLO DE VIDA</div><h1>El modelo, bajo observación.</h1><p>Evidencia del pipeline, desempeño y decisiones en un solo lugar.</p></div><button id="refresh" class="secondary">Actualizar</button></section>
+    <div class="notice"><span>↳</span><p><strong>Datos históricos, contexto explícito.</strong> Los indicadores corresponden al replay de 2025. La API se consulta ahora y se muestra por separado.</p></div>
+    <p id="error" role="alert" hidden></p>
+    <div class="toolbar"><span id="updated">Cargando evidencia…</span><label>Período / ejecución <select id="period" aria-label="Período y ejecución"></select></label></div>
+    <section class="kpis" aria-label="Indicadores del período">
+      <article class="card"><span class="eyebrow">ERROR ABSOLUTO MEDIO</span><div class="value" id="mae">—</div><p>MAE · minutos por viaje</p></article>
+      <article class="card"><span class="eyebrow">VIAJES EVALUADOS</span><div class="value" id="rows">—</div><p id="coverage">Cobertura de etiquetas —</p></article>
+      <article class="card"><span class="eyebrow">VARIABLES CON ALERTA</span><div class="value" id="alerts">—</div><p>PSI según umbral de cada variable</p></article>
+      <article class="card"><span class="eyebrow">CHAMPION APROBADO</span><div class="value" id="champion">—</div><p>Configuración · no consulta el Registry</p></article>
+    </section>
+    <div class="content-grid"><div class="evidence-column">
+      <section class="card" id="performance"><div class="section-head"><div><span class="eyebrow">DESEMPEÑO HISTÓRICO</span><h2>La evolución del error</h2></div><span class="tag">MAE / MIN</span></div><div id="chart" class="chart" aria-label="MAE por mes"></div><div class="legend"><span class="legend-line"></span> MAE observado <span class="muted">Cada barra representa una ejecución publicada.</span></div><div class="metric-strip"><div>RMSE <strong id="rmse">—</strong></div><div>Mediana del error <strong id="medae">—</strong></div><div>P90 del error <strong id="p90">—</strong></div></div></section>
+      <section class="card" id="drift"><div class="section-head"><div><span class="eyebrow">CAMBIOS EN LOS DATOS</span><h2>Calidad y drift</h2></div><span id="drift-status" class="tag">—</span></div><p class="muted">PSI compara la distribución con el mismo mes de referencia. Una alerta requiere revisión.</p><div id="quality" class="quality"></div><div class="table-wrap"><table><thead><tr><th>Variable</th><th>PSI</th><th>Umbral</th><th>Estado</th></tr></thead><tbody id="drift-rows"></tbody></table></div><p class="source" id="source"></p></section>
+      <section class="card" id="registry"><div class="section-head"><div><span class="eyebrow">CHAMPION / CHALLENGER</span><h2>La decisión del gate</h2></div><span class="tag">EVALUACIÓN INDEPENDIENTE</span></div><div id="gate"></div><div class="live-box"><strong>Servicio local · consulta actual</strong><p id="live-model">Consultando modelo servido…</p><p class="source" id="live-time"></p></div></section>
+    </div>
+    <aside class="card chat" id="assistant"><div class="section-head"><div><span class="eyebrow">MICROSOFT FOUNDRY</span><h2>Consulta la evidencia</h2></div><span class="spark">✧</span></div><p id="chat-status" class="muted">Verificando configuración…</p><div class="suggestions"><button data-question="¿Qué alertas tiene el último período y qué debería revisar?">Revisar las alertas</button><button data-question="¿Por qué se rechazó el challenger? Cita la evidencia.">Explicar el gate</button><button data-question="¿Qué diferencia hay entre estos reportes históricos y el estado actual de la API?">Entender el alcance</button></div><div id="messages" class="messages" role="log" aria-live="polite"><div class="message assistant">Pregunta por las métricas, el drift o las decisiones del modelo. El modelo recibirá la evidencia publicada y el estado actual del servicio.</div></div><form id="chat-form"><label for="prompt" class="eyebrow">TU CONSULTA</label><textarea id="prompt" rows="3" maxlength="4000" placeholder="¿Qué debería revisar del modelo?" required></textarea><div class="composer-footer"><span>Con evidencia del proyecto</span><button id="send" type="submit">Enviar</button></div></form><p class="chat-foot">Al enviar, la consulta y un resumen de los reportes se comparten con tu proyecto de Foundry.</p></aside></div>
+    <footer>NYC Yellow Taxi · MLOps Observatory <span>Pipeline local · decisiones auditables</span></footer>
+  </main>
+</body>
+</html>

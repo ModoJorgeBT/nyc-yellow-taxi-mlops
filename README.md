@@ -17,6 +17,15 @@ CI, monitoreo retrospectivo y un ciclo champion/challenger con aprobación human
 
 ## Estado del proyecto
 
+Panel local de monitoreo y chat: ejecutar
+`python -m scripts.mlops_dashboard` y abrir <http://127.0.0.1:8090>.
+Lee evidencia histórica y consulta el estado actual de la API por separado.
+El chat usa endpoint, API key y despliegue del modelo desde `.env`:
+[configuración y alcance](docs/dashboard.md).
+
+Guía integral para estudio y NotebookLM: [metodologías SDD/TDD, herramientas,
+MLOps, resultados y conclusiones](docs/guia_integral_proyecto_notebooklm.md).
+
 | Área | Resultado verificado |
 |---|---|
 | Plataforma | T01–T38 desarrolladas; cierre técnico final y G6 documentados |
